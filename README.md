@@ -2,9 +2,11 @@
 
 A reproducible research project studying participatory constituency-boundary adjustment in India and its long-run spatial consequences (2026–2226).
 
-The research combines electoral geography, a 1 km × 1 km analytical grid, a two-layer boundary-switching mechanism, demographic scenarios and Monte Carlo simulation. Outputs will distinguish observed data, calibrated estimates and hypothetical assumptions.
+The research combines electoral geography, a 1 km × 1 km analytical grid, a two-layer boundary-switching mechanism, demographic scenarios and Monte Carlo simulation. Outputs distinguish observed data, derived estimates and hypothetical assumptions.
 
-**Status:** Research design and implementation are under development.
+## Interactive website
+
+Planned GitHub Pages URL: **https://rajgpawar21.github.io/gerrymandering/**. Deployment requires GitHub Pages to be enabled for this repository and a successful Pages workflow run. The current web interface is a functional parameter/rule demonstration using a schematic grid, not a live national constituency map.
 
 ## Research scope
 
@@ -17,18 +19,20 @@ The research combines electoral geography, a 1 km × 1 km analytical grid, a two
 - Demographic, migration and urbanisation scenarios through 2226.
 - Reproducible Monte Carlo analysis, sensitivity tests and comparison with alternative boundary rules.
 
-## Interactive website
+## Repository structure
 
-**Under development.** The verified GitHub Pages URL will be added after implementation, deployment and browser QA.
+- `docs/`: research objective, mathematical framework, methodology, assumptions and data provenance.
+- `simulation/`: reproducible cell-level switching prototype.
+- `tests/`: unit tests for turnout, approval, eligibility and reproducibility.
+- `web/`: interactive research interface prototype.
+- `.github/workflows/`: GitHub Pages deployment workflow.
 
 ## Interpretation and limitations
 
-The 200-year outputs are scenario simulations, not predictions. A 10% switching probability is an adjustable hypothetical input, not an empirically established rate. The model will not claim that the mechanism eliminates gerrymandering or guarantees equal voting power. Those claims require separate empirical and institutional evaluation.
+The 200-year outputs are scenario simulations, not predictions. A 10% switching probability is an adjustable hypothetical input, not an empirically established rate. The model does not claim that the mechanism eliminates gerrymandering or guarantees equal voting power. Those claims require separate empirical and institutional evaluation.
 
-## Research documentation
-
-The `docs/` directory will contain the research objective, mathematical framework, methodology, assumptions, limitations, data dictionary and data provenance.
+The current interface does not yet contain verified national constituency geometry, official gridded electorate data or completed national Monte Carlo results. These will be added only after data provenance, coverage, licensing and spatial validation have been checked.
 
 ## Reproducibility
 
-All stochastic runs will use recorded seeds and versioned parameters. Data licences, vintages, geographic coverage and processing steps will be documented before datasets are incorporated.
+The switching prototype uses explicit random seeds. Future national runs will record seeds, parameter configurations, model version, data vintages and checksums. See `docs/` before interpreting any scenario output.
