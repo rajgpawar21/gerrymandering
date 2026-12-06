@@ -27,7 +27,7 @@ The Lok Sabha map loads a 2019 reference geometry and therefore does not represe
 
 The Assembly view is a Karnataka pilot based on community-maintained GeoJSON. Its publisher explicitly states that the boundaries are not authoritative and may be approximate. It is useful for interface development and visual exploration only.
 
-Amber overlays are sampled exact shared polygon edges and indicate candidate interfaces for investigation. They are not approved transfers and do not alter constituency ownership. Exact-edge matching can miss shared borders whose vertex segmentation differs between source polygons.
+Amber overlays are seeded, small visual offsets drawn from sampled exact shared polygon edges. They illustrate where a hypothetical boundary adjustment could be explored; they are not approved transfers and do not alter polygon ownership. Exact-edge matching can miss shared borders whose vertex segmentation differs between source polygons, and the offset is not a legal or area-preserving boundary construction.
 
 ## Data governance
 
