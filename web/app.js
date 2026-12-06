@@ -34,7 +34,7 @@ function simulate(){
  $('approvalout').textContent=(threshold*100).toFixed(0)+'%';$('intervalout').textContent=interval+' years';
  $('yearout').textContent=START+targetCycle*interval;$('seedout').textContent=seed;
  $('aout').textContent=A.toFixed(2)+'×';$('bout').textContent=B.toFixed(2)+'×';$('cout').textContent=C.toFixed(2)+'×';
- drawFan(snapshots,interval);
+ window.__lastSnapshots=snapshots;window.__lastInterval=interval;drawFan(snapshots,interval);
  if(window.refreshCandidateInterfaces)window.refreshCandidateInterfaces();
 }
 function drawFan(snapshots,interval){
@@ -52,5 +52,5 @@ function drawFan(snapshots,interval){
 ['prob','turnout','approval','interval','year','level','seed','factorA','factorB','factorC'].forEach(id=>$(id).addEventListener('input',simulate));
 $('run').addEventListener('click',simulate);
 $('reset').addEventListener('click',()=>{$('prob').value=10;$('turnout').value=50;$('approval').value=75;$('interval').value=10;$('year').value=2026;$('level').value='mp';$('seed').value=42;$('factorA').value=1;$('factorB').value=1;$('factorC').value=1;simulate();});
-window.addEventListener('resize',()=>drawFan(window.__lastSnapshots||[[0]],10));
+window.addEventListener('resize',()=>drawFan(window.__lastSnapshots||[[0]],window.__lastInterval||10));
 simulate();
