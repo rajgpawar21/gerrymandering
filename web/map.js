@@ -10,16 +10,21 @@
  function name(f){const p=props(f);return p.pc_name||p.PC_NAME||p.PC_Name||p.pcName||p.acName||p.AC_NAME||p.NAME||p.name||f.id||'Constituency';}
  function featureStyle(f){return {color:'#6bb9b1',weight:0.8,opacity:.88,fillColor:'#29485b',fillOpacity:.25};}
  function makeCandidates(fc,seed){
-   const random=rng(seed), lines=[];
-   fc.features.forEach((f,fi)=>{
+   const random=rng(seed), edges=new Map(), lines=[];
+   const keyPoint=p=>p[0].toFixed(4)+','+p[1].toFixed(4);
+   fc.features.forEach(f=>{
      const g=f.geometry;if(!g)return;
      const polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];
      polys.forEach(poly=>poly.forEach(ring=>{
        for(let i=1;i<ring.length;i++){
-         if(random()<.006) lines.push({type:'Feature',properties:{candidate:true,source:name(f)},geometry:{type:'LineString',coordinates:[ring[i-1],ring[i]]}});
+         const a=ring[i-1],b=ring[i],ka=keyPoint(a),kb=keyPoint(b),key=ka<kb?ka+'|'+kb:kb+'|'+ka;
+         if(!edges.has(key))edges.set(key,{a,b,count:0,source:name(f)});
+         edges.get(key).count++;
        }
      }));
    });
+   // Only exact shared edges are eligible for this first-pass interface overlay.
+   edges.forEach(e=>{if(e.count>1&&random()<.018)lines.push({type:'Feature',properties:{candidate:true,source:e.source},geometry:{type:'LineString',coordinates:[e.a,e.b]}});});
    return {type:'FeatureCollection',features:lines};
  }
  function render(fc,label,seed){
