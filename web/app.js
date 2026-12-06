@@ -11,14 +11,14 @@ function simulate(){
  const snapshots=Array.from({length:maxCycles+1},()=>[]);
  for(let run=0;run<RUNS;run++){
    const random=mulberry32((seed+Math.imul(run+1,0x9E3779B1))>>>0);
-   let switched=0;
+   let switched=0;const changed=new Uint8Array(OPPORTUNITIES);
    snapshots[0].push(0);
    for(let cycle=1;cycle<=maxCycles;cycle++){
      for(let cell=0;cell<OPPORTUNITIES;cell++){
-       if(random()<p && turnout>=+$('turnout').value/100){
+       if(!changed[cell] && random()<p && turnout>=+$('turnout').value/100){
          // Conditional support among valid ballots: broad illustrative heterogeneity.
          const support=.35+random()*.65;
-         if(support>=threshold)switched++;
+         if(support>=threshold){changed[cell]=1;switched++;}
        }
      }
      snapshots[cycle].push(100*switched/OPPORTUNITIES);
