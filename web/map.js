@@ -24,7 +24,12 @@
      }));
    });
    // Only exact shared edges are eligible for this first-pass interface overlay.
-   edges.forEach(e=>{if(e.count>1&&random()<.018)lines.push({type:'Feature',properties:{candidate:true,source:e.source},geometry:{type:'LineString',coordinates:[e.a,e.b]}});});
+   edges.forEach(e=>{if(e.count>1&&random()<Math.max(.006,(+(document.getElementById('prob')?.value||10)/100)*.18)){
+           const midLat=(e.a[1]+e.b[1])/2, cos=Math.max(.25,Math.cos(midLat*Math.PI/180));
+           const dx=(e.b[0]-e.a[0])*cos,dy=e.b[1]-e.a[1],len=Math.hypot(dx,dy)||1;
+           const offset=.006*(random()<.5?-1:1),ox=(-dy/len)*offset/cos,oy=(dx/len)*offset;
+           lines.push({type:'Feature',properties:{candidate:true,source:e.source},geometry:{type:'LineString',coordinates:[[e.a[0]+ox,e.a[1]+oy],[e.b[0]+ox,e.b[1]+oy]]}});
+         }});
    return {type:'FeatureCollection',features:lines};
  }
  function render(fc,label,seed){
@@ -33,7 +38,7 @@
    const lineData=makeCandidates(fc,seed);
    candidates=L.geoJSON(lineData,{style:{color:'#f0b45f',weight:3,opacity:.95,dashArray:'5 5'}}).addTo(map);
    if(polygons.getBounds().isValid())map.fitBounds(polygons.getBounds(),{padding:[12,12]});
-   document.getElementById('mapcaption').textContent=fc.features.length.toLocaleString()+' constituency features · '+label+' · amber = sampled candidate interface (not reassigned)';
+   document.getElementById('mapcaption').textContent=fc.features.length.toLocaleString()+' constituency features · '+label+' · amber = seeded boundary-shift preview (not reassigned)';
    document.getElementById('maptitle').textContent=label.toUpperCase();
  }
  async function load(){
