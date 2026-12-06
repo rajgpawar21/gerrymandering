@@ -42,7 +42,7 @@
    document.getElementById('maptitle').textContent=label.toUpperCase();
  }
  async function load(){
-   const kind=document.getElementById('maplayer').value, seed=+(document.getElementById('seed')?.value||42);
+   const kind=document.getElementById('maplayer').value, seed=+(document.getElementById('seed')?.value||42); active=kind;
    document.getElementById('mapcaption').textContent='Fetching boundary geometry…';
    try{
      if(kind==='pc'){
