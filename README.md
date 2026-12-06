@@ -21,7 +21,7 @@ These are not yet a fully validated, legally current national boundary database.
 - Adjustable preference probability, turnout gate, approval threshold, cycle interval and year.
 - Three neutral A/B/C multipliers. They remain generic until their substantive definitions are agreed and documented.
 - Median and 10th–90th percentile fan chart over the 2026–2226 horizon.
-- Amber map overlays mark sampled exact shared polygon edges as candidate interfaces. They do not represent approved boundary transfers or modify polygon ownership.
+- Amber map overlays are seeded visual offsets from sampled exact shared polygon edges. They illustrate candidate interfaces only; they are not legal, area-preserving boundary constructions and do not modify polygon ownership.
 
 The browser simulation is an abstract eligible-opportunity model. It is not yet a spatially resolved 1 km grid simulation, does not yet incorporate real electorate counts, and does not enforce polygon contiguity after a transfer. Its 1,000 runs provide parameter-conditional uncertainty, not forecasts of actual constituency changes.
 
